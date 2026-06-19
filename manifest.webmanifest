@@ -1,0 +1,13 @@
+{
+  "name": "AHL System Status",
+  "short_name": "AHL Status",
+  "description": "Live health of every Augmented Human Lab service.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F7F9",
+  "theme_color": "#6100FF",
+  "icons": [
+    { "src": "https://cdn.ahlab.org/media/site/black_logo_circle.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
