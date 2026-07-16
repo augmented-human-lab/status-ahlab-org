@@ -6,9 +6,27 @@ This repo is intentionally tiny. It's a single page that embeds the **gated Apps
 
 ```
 index.html            full-bleed <iframe> of the Apps Script /exec URL + splash
+og-card.html          source for og-image.png (1200×630)
+og-image.png          social share card, served at /og-image.png
 CNAME                 status.ahlab.org
 manifest.webmanifest  PWA metadata
 ```
+
+## The social card
+
+Pasting the URL into WhatsApp/Slack/iMessage renders `og-image.png` — a 1200×630
+branded card, not the bare lab logo (which chat apps blow up to full width). Edit
+`og-card.html`, then regenerate:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --hide-scrollbars --window-size=1200,630 \
+  --screenshot="og-image.png" "$(pwd)/og-card.html"
+```
+
+Chat apps cache previews aggressively — after deploying, re-scrape via the
+[Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) or append
+a throwaway `?v=2` to the URL to see the new card.
 
 ## Why an iframe and not fetch()
 
